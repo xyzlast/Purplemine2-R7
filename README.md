@@ -20,11 +20,13 @@ It's written in [SCSS]. It uses [normalize.css] and benefits from some parts of 
 * Toggling sidebar visibility,
 * Easy to customize via variables.
 
-## How install it
+## Installation
 
-To install Purplemine2-R7, unpack it to your Redmine's `public/themes` folder.
+For Redmine 7.0.x, unpack the theme so that its stylesheet is at `<redmine-root>/themes/Purplemine2-R7/stylesheets/application.css`.
 
 Then go to Redmine > Administration > Settings > Display and select Purplemine2-R7 from the list and save the changes.
+
+The repository includes the built CSS and JavaScript. If you customize the source, run `npm run build` before deploying the updated files. Keep `node_modules` outside the installed theme directory so Redmine does not process development dependencies as assets.
 
 ## Plugins
 

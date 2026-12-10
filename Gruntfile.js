@@ -78,7 +78,15 @@ module.exports = function (grunt) {
   grunt.loadNpmTasks('grunt-contrib-watch')
   grunt.loadNpmTasks('grunt-contrib-uglify')
 
-  grunt.registerTask('css', ['sass', 'postcss'])
+  grunt.registerTask('redmine-core-import', function () {
+    const stylesheetPath = 'stylesheets/application.css'
+    const stylesheet = grunt.file.read(stylesheetPath)
+
+    // Compressed Sass emits a quoted @import. Redmine rewrites only url().
+    grunt.file.write(stylesheetPath, '@import url(../../../stylesheets/application.css);\n' + stylesheet)
+  })
+
+  grunt.registerTask('css', ['sass', 'redmine-core-import', 'postcss'])
   grunt.registerTask('js', ['uglify'])
 
   grunt.registerTask('default', ['css', 'js'])

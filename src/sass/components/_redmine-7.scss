@@ -1,0 +1,85 @@
+#top-menu {
+  background: #002951;
+
+  // Redmine lays out this navigation with flexbox.
+  &::after {
+    content: none;
+  }
+}
+
+#header {
+  background-color: #005b7f;
+}
+
+#projects-index ul.projects div.root a.project,
+#content h1,
+h2,
+h3,
+h4,
+#main {
+  color: #002951;
+}
+
+#account.dropdown {
+  float: none;
+
+  // The theme's legacy icon rules hide size-14 SVGs.
+  .dropdown-trigger > .icon-svg {
+    display: inline-block;
+  }
+
+  .dropdown-content {
+    min-width: 200px;
+    border: 1px solid #dadce6;
+    border-radius: 3px;
+    background: $body-bg;
+    box-shadow: 0 5px 8px -2px rgba(0, 0, 0, .25), 0 1px 2px rgba(0, 0, 0, .3);
+    color: #212136;
+  }
+
+  .user-info {
+    padding: 10px 16px;
+    color: $gray-700;
+  }
+
+  .user-name {
+    display: block;
+    color: #212136;
+  }
+
+  .user-login {
+    display: block;
+  }
+
+  .dropdown-divider {
+    border-top: 1px solid #dadce6;
+  }
+
+  .dropdown-content ul {
+    margin: 0;
+    padding: 3px;
+  }
+
+  .dropdown-content li {
+    margin: 0;
+    float: none;
+  }
+
+  .dropdown-content li a {
+    display: flex;
+    margin: 0;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: #212136;
+    font-weight: normal;
+
+    &:hover,
+    &:focus {
+      border-color: #e3e5ec;
+      background-color: #e3e5ec;
+      color: #212136;
+      text-decoration: none;
+    }
+  }
+}
