@@ -16,6 +16,7 @@
     }
   } @else if $flexbox-layout {
     display: flex;
+    flex-direction: row;
   } @else {
     @extend %clearfix;
   }
@@ -328,6 +329,33 @@
         transform: rotate(90deg);
       }
     }
+  }
+}
+
+#sidebar-switch-panel {
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+#sidebar-switch-button {
+  width: auto;
+  padding: $padding-small-vertical;
+
+  > .icon-svg {
+    display: block;
+
+    @if $sidebar-position == "left" {
+      scale: -1 1;
+    }
+  }
+}
+
+@media screen and (min-width: $redmine-responsive-max + 1px) {
+  #main.collapsedsidebar #sidebar {
+    flex: 0 0 auto;
+    width: auto;
+    padding: $padding-small-vertical $padding-small-horizontal;
   }
 }
 

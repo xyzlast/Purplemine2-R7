@@ -35,6 +35,7 @@ PurpleMine.SidebarToggler = (function () {
     this.$header = $('#header')
     this.$main = $('#main')
     this.$sidebar = $('#sidebar')
+    this.$nativeToggle = $('#sidebar-switch-button')
     this.lang = document.documentElement.lang
 
     if (typeof translations[this.lang] === 'undefined') {
@@ -47,6 +48,19 @@ PurpleMine.SidebarToggler = (function () {
   }
 
   function handleSidebar () {
+    if (instance.$nativeToggle.length) {
+      const syncExpandedState = function () {
+        instance.$nativeToggle.attr('aria-expanded', !instance.$main.hasClass('collapsedsidebar'))
+      }
+      const sidebarState = new window.MutationObserver(syncExpandedState)
+
+      instance.$nativeToggle.attr('aria-label', instance._.toggler)
+      sidebarState.observe(instance.$main[0], { attributeFilter: ['class'] })
+      syncExpandedState()
+      bindKeyHandler()
+      return
+    }
+
     if (window.localStorage) {
       instance.sidebarVisible =
         localStorage.getItem('PurpleMine:sidebarHidden') === null
@@ -68,7 +82,7 @@ PurpleMine.SidebarToggler = (function () {
   function bindKeyHandler () {
     var body = document.getElementsByTagName('body')[0]
 
-    window.onkeydown = function (event) {
+    $(window).on('keydown', function (event) {
       if (
         body === event.target &&
         event.keyCode === 83 && // "s"
@@ -76,9 +90,13 @@ PurpleMine.SidebarToggler = (function () {
         event.altKey === false &&
         event.shiftKey === false
       ) {
-        instance.toggleSidebar()
+        if (instance.$nativeToggle.is(':visible')) {
+          instance.$nativeToggle[0].click()
+        } else if (!instance.$nativeToggle.length) {
+          instance.toggleSidebar()
+        }
       }
-    }
+    })
   }
 
   function buildButton () {

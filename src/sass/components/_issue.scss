@@ -128,12 +128,20 @@
   }
 
   @if $color-status {
-    .attributes td.status,
-    .attributes .attribute.status .value {
+    .attributes td.status {
       display: inline-block;
       width: auto;
       min-width: 1em;
       margin-top: $issue-attribute-padding-v;
+    }
+
+    .attributes .attribute.status .value {
+      display: inline;
+      box-decoration-break: clone;
+    }
+
+    .attributes td.status,
+    .attributes .attribute.status .value {
       padding: 1px $table-cell-padding;
       border-radius: $border-radius-base;
       background-color: $status-default-bg;

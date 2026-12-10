@@ -1,9 +1,21 @@
-// Hide Redmine 6 new SVG icons
+// Keep the theme's legacy icon replacements.
 svg.s12,
 svg.s14,
 svg.s18,
 svg.s20 {
   display: none;
+}
+
+// These Redmine controls have no equivalent theme icon.
+.reaction-button,
+.icon-link-add,
+.icon-webhook,
+.icon-quote,
+.move-left,
+.move-right {
+  > .icon-svg {
+    display: inline-block;
+  }
 }
 
 %fa-icon {
@@ -184,6 +196,11 @@ table.list .buttons > a::before {
     width: $icon-width;
     text-align: center;
   }
+}
+
+.icon-only.icon-quote {
+  width: auto;
+  padding-left: 0;
 }
 
 // A empty icon should behave more like icon-only

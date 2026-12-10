@@ -20,6 +20,70 @@ h4,
   color: #002951;
 }
 
+.controller-issues.action-show #content > .contextual {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+
+  > a,
+  > .drdn {
+    margin: 0;
+  }
+
+  > a,
+  > .drdn > .drdn-trigger {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  > .drdn > .drdn-content {
+    box-sizing: border-box;
+    inset-block-start: calc(100% + 5px);
+    inset-inline: auto 0;
+    inline-size: max-content;
+    max-inline-size: 24rem;
+    min-inline-size: 160px;
+  }
+
+  .drdn-items {
+    min-inline-size: 0;
+  }
+
+  .drdn-items > a {
+    align-items: center;
+    overflow-wrap: anywhere;
+    white-space: normal;
+
+    &::before {
+      flex: none;
+      margin-top: 0;
+    }
+  }
+
+  .drdn-items .icon-label {
+    padding: 0;
+    border: 0;
+  }
+
+  @media screen and (max-width: $redmine-responsive-max) {
+    position: relative;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-inline-size: min(160px, 100%);
+
+    > .drdn {
+      position: static;
+      margin-inline-start: auto;
+
+      > .drdn-content {
+        max-inline-size: min(100%, 24rem);
+        min-inline-size: min(160px, 100%);
+      }
+    }
+  }
+}
+
 #account.dropdown {
   float: none;
 
